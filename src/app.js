@@ -11,6 +11,8 @@ window.ICONS = {
   pencil: I('<path d="M17 3l4 4L8 20l-5 1 1-5z"/>'),
   x: I('<path d="M6 6l12 12M18 6L6 18"/>'),
   trash: I('<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>'),
+  bell: I('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/>'),
+  bellOff: I('<path d="M6 8a6 6 0 0 1 9-5M18 8c0 3 .5 5 1.2 6.5M3 17s3-2 3-9M10 21a2 2 0 0 0 4 0M3 3l18 18"/>'),
   minus: I('<path d="M5 12h14"/>'),
   expand: I('<rect x="5" y="5" width="14" height="14" rx="2"/>')
 };
@@ -127,8 +129,10 @@ $('mEdit').onclick = () => {
   if (!editing) { setEdit(true); $('mTitle').focus(); return; }
   const title = $('mTitle').value.trim(), days = parseFloat($('mDays').value);
   if (!title || !(days > 0)) { (!title ? $('mTitle') : $('mDays')).focus(); return; }
+  const oldDl = t.deadline;
   t.title = title; t.description = $('mDesc').value.trim(); t.prio = +$('mPrio').value;
-  if (Math.abs(days - daysOf(t)) > 0.001) t.deadline = t.createdAt + days * DAY;
+  if (Math.abs(days - daysOf(t)) > 0.001) { t.deadline = t.createdAt + days * DAY; t.alerted = {}; }
+  alerts.delete(t.id);
   save(); setEdit(false); render(); fillModal();
 };
 $('mDel').onclick = () => {
@@ -147,4 +151,71 @@ $('toggle').onclick = () => {
   $('toggle').innerHTML = c ? ICONS.expand : ICONS.minus;
   window.api.setCollapsed(c);
 };
+
+// ---- alertas de prazo (1 hora, 30 min e 10 min antes)
+const BANDS = [10, 30, 60]; // minutos, do mais urgente ao menos
+const alerts = new Map();   // taskId -> { left, band }
+let muted = localStorage.getItem('muted') === '1';
+let actx = null;
+
+function beep(freq, start, len) {
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sine'; o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(0.35, start + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + len);
+  o.start(start); o.stop(start + len + 0.05);
+}
+function playAlarm(band) {
+  if (muted) return;
+  try {
+    actx = actx || new AudioContext(); actx.resume();
+    const n = band === 10 ? 4 : band === 30 ? 3 : 2, f = band === 10 ? 1320 : band === 30 ? 1100 : 880;
+    const t0 = actx.currentTime + 0.05;
+    for (let i = 0; i < n; i++) { beep(f, t0 + i * 0.32, 0.22); }
+  } catch {}
+}
+const bandColor = (b) => b === 10 ? '#f87171' : b === 30 ? '#fb923c' : '#facc15';
+
+function checkDeadlines() {
+  const now = Date.now(); let dirty = false, fired = null;
+  for (const t of tasks) {
+    if (t.doneAt) continue;
+    const left = t.deadline - now; if (left <= 0) continue;
+    const band = BANDS.find(m => left <= m * 60000); if (!band) continue;
+    t.alerted = t.alerted || {};
+    if (!t.alerted[band]) {
+      BANDS.forEach(m => { if (left <= m * 60000) t.alerted[m] = true; });
+      dirty = true; fired = { t, band, left };
+      alerts.set(t.id, { left, band });
+      window.api.notify('⏰ Prazo acabando', `${t.title} — restam ${dur(left)}`);
+    }
+  }
+  if (dirty) save();
+  if (fired) {
+    playAlarm(fired.band);
+    if (document.body.classList.contains('collapsed')) { document.body.classList.remove('collapsed'); $('toggle').innerHTML = ICONS.minus; }
+    window.api.expand();
+  }
+  renderAlerts();
+}
+function renderAlerts() {
+  for (const id of [...alerts.keys()]) { const t = tasks.find(x => x.id === id); if (!t || t.doneAt) alerts.delete(id); }
+  $('alerts').innerHTML = [...alerts].map(([id, a]) => {
+    const t = tasks.find(x => x.id === id);
+    return `<div class="alert" style="--c:${bandColor(a.band)}" data-id="${id}">${ICONS.bell}
+      <div class="txt"><b>${esc(t.title)}</b>Prazo acabando: restam ${dur(Math.max(0, t.deadline - Date.now()))}</div>
+      <button data-a="view">Ver</button><button data-a="dismiss" title="Dispensar">${ICONS.x}</button></div>`;
+  }).join('');
+}
+$('alerts').addEventListener('click', (e) => {
+  const el = e.target.closest('.alert'), b = e.target.closest('button'); if (!el || !b) return;
+  if (b.dataset.a === 'view') openModal(el.dataset.id);
+  alerts.delete(el.dataset.id); renderAlerts();
+});
+const paintMute = () => { $('mute').innerHTML = muted ? ICONS.bellOff : ICONS.bell; $('mute').title = muted ? 'Som desligado (clique para ligar)' : 'Som ligado (clique para silenciar)'; };
+$('mute').onclick = () => { muted = !muted; localStorage.setItem('muted', muted ? '1' : '0'); paintMute(); if (!muted) playAlarm(60); };
+paintMute();
+
 render(); setInterval(render, 30000);
+checkDeadlines(); setInterval(checkDeadlines, 10000);

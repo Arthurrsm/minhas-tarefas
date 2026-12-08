@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Tray, Menu, nativeImage, screen, ipcMain, dialog } = require('electron');
+const { app, BrowserWindow, Tray, Menu, nativeImage, screen, ipcMain, dialog, Notification } = require('electron');
 const path = require('path');
 
 let win, tray;
@@ -46,7 +46,7 @@ function createWindow() {
   win = new BrowserWindow({
     ...expanded, minWidth: 300, minHeight: 300, frame: false, transparent: false, backgroundColor: '#111827',
     resizable: true, skipTaskbar: true, show: false, thickFrame: true,
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' }
   });
   win.loadFile(path.join(__dirname, 'index.html'));
   win.once('ready-to-show', () => win.show());
@@ -70,6 +70,7 @@ function setCollapsed(v) {
 }
 
 app.whenReady().then(() => {
+  app.setAppUserModelId('com.trabalho.todowidget');
   const ses = require('electron').session.defaultSession;
   ses.setPermissionRequestHandler((_, perm, cb) => cb(perm === 'media'));
   ses.setPermissionCheckHandler((_, perm) => perm === 'media');
@@ -122,6 +123,13 @@ function checkUpdates(manual) {
 }
 
 ipcMain.on('set-collapsed', (_, v) => setCollapsed(v));
+ipcMain.on('notify', (_, { title, body }) => {
+  if (!Notification.isSupported()) return;
+  const n = new Notification({ title: String(title).slice(0, 120), body: String(body).slice(0, 240), silent: true });
+  n.on('click', () => { win.show(); win.focus(); });
+  n.show();
+});
+ipcMain.on('expand', () => { if (!win.isVisible()) return; if (collapsed) setCollapsed(false); });
 ipcMain.on('hide', () => win.hide());
 app.on('before-quit', () => { app.isQuiting = true; });
 app.on('window-all-closed', (e) => e.preventDefault());
