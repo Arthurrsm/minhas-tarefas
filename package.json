@@ -1,6 +1,6 @@
 {
   "name": "minhas-tarefas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Widget de tarefas para Windows, com ditado por voz offline",
   "main": "src/main.js",
   "scripts": {
