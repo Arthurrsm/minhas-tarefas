@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; media-src 'self' blob:">
+<title>Minhas Tarefas</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app">
+  <header id="bar">
+    <span class="title" id="appTitle">Minhas Tarefas</span>
+    <div class="btns">
+      <button id="toggle" title="Recolher/Expandir"></button>
+      <button id="hide" title="Ocultar (continua na bandeja)"></button>
+    </div>
+  </header>
+  <div id="body">
+    <form id="form" autocomplete="off">
+      <div class="tw">
+        <input id="title" placeholder="Nova tarefa... (ou clique no microfone e fale)" maxlength="120" required>
+        <button type="button" id="mic" title="Ditar por voz"></button>
+      </div>
+      <div class="row">
+        <label>Prioridade
+          <span class="sel"><i class="dot"></i>
+            <select id="prio">
+              <option value="0">Urgente</option><option value="1">Alta</option>
+              <option value="2" selected>Média</option><option value="3">Baixa</option>
+            </select></span></label>
+        <label>Prazo (dias)<input id="days" type="number" min="0.1" step="any" value="7"></label>
+        <button type="submit" class="add" id="add" title="Adicionar tarefa"></button>
+      </div>
+    </form>
+    <nav id="tabs">
+      <button class="tab on" data-tab="todo">A fazer <span id="nTodo"></span></button>
+      <button class="tab" data-tab="done">Concluído <span id="nDone"></span></button>
+    </nav>
+    <div id="list"></div>
+  </div>
+  <div id="overlay" hidden>
+    <div id="modal" role="dialog" aria-modal="true">
+      <button id="mClose" class="x" title="Fechar"></button>
+      <label>Título<textarea id="mTitle" rows="2" maxlength="120" disabled></textarea></label>
+      <label>Descrição (opcional)<textarea id="mDesc" rows="4" disabled
+        placeholder="Clique no pincel para editar a descrição do card. Essa descrição só ficará visível neste modal."></textarea></label>
+      <div class="row">
+        <label>Prioridade
+          <span class="sel"><i class="dot" id="mDot"></i>
+            <select id="mPrio" disabled>
+              <option value="0">Urgente</option><option value="1">Alta</option>
+              <option value="2">Média</option><option value="3">Baixa</option>
+            </select></span></label>
+        <label>Prazo (dias)<input id="mDays" type="number" min="0.1" step="any" disabled></label>
+      </div>
+      <div id="mInfo" class="meta"></div>
+      <div class="mfoot">
+        <button id="mDel" class="delete"></button>
+        <button id="mEdit" class="edit" title="Editar"></button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+<script src="voice.js"></script>
+</body></html>

@@ -1,0 +1,61 @@
+{
+  "name": "minhas-tarefas",
+  "version": "1.0.0",
+  "description": "Widget de tarefas para Windows, com ditado por voz offline",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/preparar.js && electron .",
+    "dist": "node scripts/preparar.js && electron-builder --win nsis --publish never",
+    "preparar": "node scripts/preparar.js"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "author": "Trabalho",
+  "build": {
+    "appId": "com.trabalho.todowidget",
+    "productName": "Minhas Tarefas",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "license": "build/termos.txt",
+      "language": "1046",
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "include": "build/installer.nsh",
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "Minhas Tarefas"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "SEU_USUARIO",
+        "repo": "minhas-tarefas"
+      }
+    ]
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "electron-updater": "^6.8.11"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SEU_USUARIO/minhas-tarefas.git"
+  }
+}

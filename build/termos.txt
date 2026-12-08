@@ -1,0 +1,33 @@
+﻿TERMOS DE USO - MINHAS TAREFAS
+
+Leia com atenção antes de instalar. Ao clicar em "Eu concordo", você aceita os termos abaixo.
+
+1. SOBRE O APLICATIVO
+O Minhas Tarefas é um aplicativo de lista de tarefas que fica no canto da tela e pode iniciar junto com o Windows. Ele é distribuído gratuitamente, como software de código aberto (licença MIT).
+
+2. RECONHECIMENTO DE VOZ (MICROFONE)
+O aplicativo inclui um módulo de reconhecimento de voz para você ditar o título das tarefas.
+ - O microfone só é ligado quando VOCÊ clica no botão de microfone, e é desligado quando você clica de novo.
+ - O áudio é processado inteiramente no seu computador, por um modelo de reconhecimento de fala (Whisper) que acompanha o programa. Funciona sem internet.
+ - O áudio NÃO é enviado para nenhum servidor, NÃO é gravado em arquivo e é descartado logo após a transcrição. Apenas o texto resultante é colocado no campo da tarefa.
+ - Para usar essa função, o Windows pode pedir permissão de acesso ao microfone. Você pode negá-la ou revogá-la a qualquer momento em Configurações > Privacidade > Microfone. Sem isso, o restante do aplicativo continua funcionando normalmente.
+
+3. SEUS DADOS
+As tarefas ficam salvas somente no seu computador, na pasta de dados do aplicativo no seu perfil de usuário. O programa não coleta, não envia e não compartilha suas tarefas nem qualquer outra informação pessoal.
+
+4. INICIALIZAÇÃO COM O WINDOWS
+Na instalação, o aplicativo é configurado para iniciar junto com o Windows:
+ - "Somente para mim": inicia apenas quando o seu usuário entrar no Windows.
+ - "Para todos os usuários desta máquina": inicia para qualquer usuário que entrar no Windows (exige permissão de administrador).
+Você pode desativar isso a qualquer momento em Configurações > Aplicativos > Inicialização (ou no Gerenciador de Tarefas > Aplicativos de inicialização), ou fechar o programa pelo ícone na bandeja do sistema.
+
+5. ATUALIZAÇÕES
+O aplicativo verifica periodicamente, pela internet, se existe uma versão mais nova publicada no repositório oficial do projeto e, se houver, baixa e oferece a instalação. Nenhum dado seu é enviado nessa verificação além do necessário para uma requisição web comum.
+
+6. SEM GARANTIAS
+O programa é fornecido "no estado em que se encontra", sem garantia de qualquer tipo. O autor não se responsabiliza por perdas de dados, prazos perdidos ou quaisquer danos decorrentes do uso. Faça cópia do que for importante.
+
+7. DESINSTALAÇÃO
+Você pode desinstalar o programa a qualquer momento em Configurações > Aplicativos. Suas tarefas salvas permanecem na pasta de dados do usuário até que você as apague manualmente.
+
+Ao continuar, você declara que leu, entendeu e concorda com estes termos.
