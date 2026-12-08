@@ -6,7 +6,9 @@ let collapsed = false;
 const WIDTH = 380, COLLAPSED_H = 48;
 
 if (!app.requestSingleInstanceLock()) app.quit();
-app.on('second-instance', () => { win && (win.show(), win.focus()); });
+function showWin() { if (!win) return; win.setSkipTaskbar(false); if (win.isMinimized()) win.restore(); win.show(); win.focus(); }
+function hideWin() { if (!win) return; win.hide(); win.setSkipTaskbar(true); }
+app.on('second-instance', () => showWin());
 
 function makeIcon() {
   const s = 32, buf = Buffer.alloc(s * s * 4);
@@ -49,11 +51,11 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' }
   });
   win.loadFile(path.join(__dirname, 'index.html'));
-  win.once('ready-to-show', () => win.show());
+  win.once('ready-to-show', () => showWin());
   const remember = () => { if (!collapsed && !win.isMinimized()) { expanded = win.getBounds(); saveState(); } };
   win.on('resized', remember);
   win.on('moved', () => { if (collapsed) { const p = win.getBounds(); expanded = { ...expanded, x: p.x, y: p.y }; saveState(); } else remember(); });
-  win.on('close', (e) => { if (!app.isQuiting) { e.preventDefault(); win.hide(); } });
+  win.on('close', (e) => { if (!app.isQuiting) { e.preventDefault(); hideWin(); } });
 }
 
 function setCollapsed(v) {
@@ -78,7 +80,7 @@ app.whenReady().then(() => {
   setupUpdater();
   tray = new Tray(makeIcon());
   tray.setToolTip('Minhas Tarefas');
-  const toggle = () => (win.isVisible() ? win.hide() : (win.show(), win.focus()));
+  const toggle = () => (win.isVisible() ? hideWin() : showWin());
   tray.on('click', toggle);
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: `Minhas Tarefas v${app.getVersion()}`, enabled: false },
@@ -126,10 +128,10 @@ ipcMain.on('set-collapsed', (_, v) => setCollapsed(v));
 ipcMain.on('notify', (_, { title, body }) => {
   if (!Notification.isSupported()) return;
   const n = new Notification({ title: String(title).slice(0, 120), body: String(body).slice(0, 240), silent: true });
-  n.on('click', () => { win.show(); win.focus(); });
+  n.on('click', () => showWin());
   n.show();
 });
 ipcMain.on('expand', () => { if (!win.isVisible()) return; if (collapsed) setCollapsed(false); });
-ipcMain.on('hide', () => win.hide());
+ipcMain.on('hide', () => hideWin());
 app.on('before-quit', () => { app.isQuiting = true; });
 app.on('window-all-closed', (e) => e.preventDefault());
