@@ -44,7 +44,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "SEU_USUARIO",
+        "owner": "Arthurrsm",
         "repo": "minhas-tarefas"
       }
     ]
@@ -56,6 +56,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/SEU_USUARIO/minhas-tarefas.git"
+    "url": "git+https://github.com/Arthurrsm/minhas-tarefas.git"
   }
 }

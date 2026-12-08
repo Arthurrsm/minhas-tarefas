@@ -21,10 +21,10 @@ npm run dist       # gera o instalador em dist/
 ## Publicar no GitHub (grátis)
 
 1. Crie uma conta em https://github.com e um repositório **público** (ex.: `minhas-tarefas`). Repositórios públicos têm Releases e GitHub Actions gratuitos.
-2. Em `package.json`, troque `SEU_USUARIO` pelo seu usuário do GitHub (em `build.publish.owner` e em `repository.url`). Se o repositório tiver outro nome, ajuste `repo`.
+2. Em `package.json`, troque `Arthurrsm` pelo seu usuário do GitHub (em `build.publish.owner` e em `repository.url`). Se o repositório tiver outro nome, ajuste `repo`.
 3. Envie o código:
    ```powershell
-   git remote add origin https://github.com/SEU_USUARIO/minhas-tarefas.git
+   git remote add origin https://github.com/Arthurrsm/minhas-tarefas.git
    git push -u origin main
    ```
 
