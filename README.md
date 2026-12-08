@@ -39,7 +39,7 @@ npm run dist       # gera o instalador em dist/
 3. O GitHub Actions (`.github/workflows/release.yml`) compila o instalador e cria a Release com `Minhas Tarefas Setup X.Y.Z.exe` e `latest.yml`. Não precisa fazer mais nada.
 4. Quem já tem o app instalado é avisado sozinho (o app confere ao abrir e a cada 6 horas; também há "Verificar atualizações" no menu do ícone da bandeja).
 
-> A atualização automática só enxerga Releases **publicadas** (não rascunho) do repositório configurado. Para distribuir a 1ª vez, mande o link da Release para as pessoas.
+> A atualização automática só enxerga Releases **publicadas** do repositório configurado. Para distribuir a 1ª vez, mande o link da Release para as pessoas.
 
 ## Instalação
 

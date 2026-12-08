@@ -45,7 +45,8 @@
       {
         "provider": "github",
         "owner": "Arthurrsm",
-        "repo": "minhas-tarefas"
+        "repo": "minhas-tarefas",
+        "releaseType": "release"
       }
     ]
   },
