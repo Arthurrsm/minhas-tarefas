@@ -2,6 +2,10 @@
 
 Widget de tarefas para Windows que fica no canto da tela e inicia junto com o computador.
 
+## Baixar
+
+Baixe o instalador na aba **[Releases](https://github.com/Arthurrsm/minhas-tarefas/releases/latest)** (link direto para a última versão): clique em **Releases** e, em *Assets*, baixe o arquivo `Minhas-Tarefas-Setup-X.Y.Z.exe`.
+
 - Tarefas com prioridade (Urgente, Alta, Média, Baixa), prazo em dias (padrão 7, editável) e tempo em andamento
 - Abas **A fazer** / **Concluído**; clique no card para ver/editar descrição ou excluir
 - **Ditado por voz offline** (modelo Whisper embutido, nada é enviado à internet)
